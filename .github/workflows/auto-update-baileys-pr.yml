@@ -3,11 +3,11 @@ name: Auto Update Baileys (PR)
 on:
   schedule:
     - cron: '0 3 * * *' # Setiap hari jam 03:00 UTC / 10:00 WIB
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   update-baileys:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: 📦 Checkout repositori (cabang master)
@@ -32,7 +32,7 @@ jobs:
           echo "Menjalankan npm-check-updates..."
           ncu '/@adiwajshing\/baileys/' -u > result.txt
           cat result.txt
-          
+
           if grep -q '@adiwajshing/baileys' result.txt; then
             echo "UPDATE_FOUND=true" >> "$GITHUB_OUTPUT"
             npm install
